@@ -277,61 +277,64 @@ function App() {
 				// ============================================================
         // [홈 화면]
         // ============================================================
-				<main className="flex-1 w-full max-w-5xl mx-auto px-4 pt-4 pb-2 h-[calc(100vh-64px)] overflow-hidden flex flex-col">
-          <div className="flex flex-col h-full overflow-y-auto pt-4 pb-20 overflow-hidden">
-						
-						{/* 상단: 상태창 (남는 공간 차지, 스크롤 가능) */}
-						<div className="flex-1 overflow-hidden pr-2 min-h-0">
-							<div className="-mt-8">
-								<StatusDisplay 
-									player={player}
-									compact={false}
-									isSkillModalOpen={isStatusSkillModalOpen}
-              		onToggleSkillModal={handleToggleStatusSkillModal}
-								/>
-							</div>
-						</div>
+				<main className="flex-1 w-full h-[calc(100vh-64px)] overflow-hidden bg-gray-50 flex flex-col">
+          
+          <div className="w-full max-w-5xl mx-auto px-4 py-4 flex flex-col h-full overflow-hidden">
+            
+            {/* 상단: 상태창 (불필요한 상단 여백 살짝 당김) */}
+            <div className="shrink-0 relative z-20 -mt-2">
+              <StatusDisplay 
+                player={player}
+                compact={false}
+                isSkillModalOpen={isStatusSkillModalOpen}
+                onToggleSkillModal={handleToggleStatusSkillModal}
+              />
+            </div>
 
-            {/* 하단: 게임 로그 (고정 높이 아님, 내용에 따라 적절히 배치) */}
-						<div className="shrink-0 mt-4 relative z-10">
-							<div className="-mt-6">
-								<GameLog messages={logMessages} />
-							</div>
-						</div>
-						
-            <ActionMenu
-							isOpen={isActionMenuOpen}
-        			onClose={() => setIsActionMenuOpen(false)}
-              gameState={gameState}
-              isPlayerTurn={isPlayerTurn}
-              isProcessing={isProcessing}
-              recoveryCharges={recoveryCharges}
-              learnedSkills={player.skills}
-              skillCooldowns={player.skillCooldowns}
-              skills={skills}
-              onDungeonNext={actions.handleNextDungeon}
-              onDungeonRecover={actions.handleDungeonRecovery}
-              onAttack={actions.handleAttack}
-              onDefend={actions.handleDefend}
-              onRecover={actions.handleRecovery}
-              onEscape={actions.handleEscape}
-              onEnterShop={actions.handleEnterShop}
-              onOpenWeaponEnhance={actions.handleOpenWeaponEnhance}
-              onOpenScarecrow={actions.handleOpenScarecrow}
-              onOpenSkills={actions.handleOpenSkills}
-              onUseSkill={actions.handleUseSkill}
-              onOpenDungeonSelect={actions.handleOpenDungeonSelect}
-              onOpenBossSelect={actions.handleOpenBossSelect}
-              showBattleChoice={showBattleChoice}
-              onContinueBattle={actions.handleContinueBattle}
-              onExitDungeon={actions.handleExitDungeon}
-              isScarecrowBattle={isScarecrowBattle}
-              onExitScarecrowBattle={actions.handleExitScarecrowBattle}
-              isBattleSkillOpen={isBattleSkillOpen}
-              onToggleBattleSkills={actions.handleToggleBattleSkills}
-            />
+            {/* 🌟 하단: 게임 로그 -mt로 UI 상태창과의 간격 조절 */}
+            <div className="flex-1 min-h-0 -mt-4 relative z-10 flex flex-col overflow-hidden">
+              <div className="flex-1 w-full h-full">
+                <GameLog messages={logMessages} />
+              </div>
+            </div>
+            
+            {/* 액션 메뉴 */}
+            <div className="shrink-0">
+              <ActionMenu
+                isOpen={isActionMenuOpen}
+                onClose={() => setIsActionMenuOpen(false)}
+                gameState={gameState}
+                isPlayerTurn={isPlayerTurn}
+                isProcessing={isProcessing}
+                recoveryCharges={recoveryCharges}
+                learnedSkills={player.skills}
+                skillCooldowns={player.skillCooldowns}
+                skills={skills}
+                onDungeonNext={actions.handleNextDungeon}
+                onDungeonRecover={actions.handleDungeonRecovery}
+                onAttack={actions.handleAttack}
+                onDefend={actions.handleDefend}
+                onRecover={actions.handleRecovery}
+                onEscape={actions.handleEscape}
+                onEnterShop={actions.handleEnterShop}
+                onOpenWeaponEnhance={actions.handleOpenWeaponEnhance}
+                onOpenScarecrow={actions.handleOpenScarecrow}
+                onOpenSkills={actions.handleOpenSkills}
+                onUseSkill={actions.handleUseSkill}
+                onOpenDungeonSelect={actions.handleOpenDungeonSelect}
+                onOpenBossSelect={actions.handleOpenBossSelect}
+                showBattleChoice={showBattleChoice}
+                onContinueBattle={actions.handleContinueBattle}
+                onExitDungeon={actions.handleExitDungeon}
+                isScarecrowBattle={isScarecrowBattle}
+                onExitScarecrowBattle={actions.handleExitScarecrowBattle}
+                isBattleSkillOpen={isBattleSkillOpen}
+                onToggleBattleSkills={actions.handleToggleBattleSkills}
+              />
+            </div>
+
           </div>
-				</main>
+        </main>
       )}
 
       {/* --- 모달 및 오버레이 화면들 --- */}

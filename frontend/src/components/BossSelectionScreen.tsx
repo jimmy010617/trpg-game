@@ -40,17 +40,17 @@ const BossSelectionScreen = ({
 
       {/* 모달 컨텐츠 컨테이너 */}
       <div className="fixed inset-0 z-50 flex items-center justify-center p-4">
-        {/* 내부 클릭 시 닫기 방지 */}
+        {/* 내부 클릭 시 닫기 방지 (너비 줄임, 여백 축소) */}
         <div 
-          className="relative w-full max-w-4xl rounded-lg bg-white p-8 shadow-xl font-stat max-h-[95vh] overflow-y-auto"
+          className="relative w-full max-w-3xl rounded-xl bg-white p-6 shadow-xl font-stat max-h-[90vh] overflow-y-auto custom-scrollbar"
           onClick={(e) => e.stopPropagation()}
         >
-        <h2 className="text-3xl font-bold mb-4 text-center">보스 던전 선택</h2>
-        <p className="text-center text-gray-600 mb-6">
-          현재 레벨: <span className="font-bold text-red-600">{player.level}</span>
+        <h2 className="text-2xl font-bold mb-2 text-center text-slate-800">보스 던전 선택</h2>
+        <p className="text-sm text-center text-gray-500 mb-5 font-medium">
+          현재 레벨: <span className="font-bold text-red-500">{player.level}</span>
         </p>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mb-5">
           {bossDungeons.map((bossDungeon) => {
             const canEnter = canEnterBossDungeon(bossDungeon);
             const cooldownText = getBossCooldownText(bossDungeon);
@@ -60,26 +60,26 @@ const BossSelectionScreen = ({
                 onClick={() => canEnter && onSelectBossDungeon(bossDungeon.id)}
                 disabled={!canEnter}
                 className={`
-                  relative p-6 rounded-lg border-2 transition-all duration-200
+                  relative p-4 rounded-xl border-2 transition-all duration-200
                   ${canEnter
-                    ? 'border-red-500 hover:border-red-700 hover:bg-red-50 cursor-pointer'
-                    : 'border-gray-300 bg-gray-100 cursor-not-allowed opacity-60'
+                    ? 'border-red-400 hover:border-red-600 hover:bg-red-50 cursor-pointer hover:-translate-y-0.5 hover:shadow-md'
+                    : 'border-gray-200 bg-gray-50 cursor-not-allowed opacity-70'
                   }
                 `}
               >
-                <div className="text-4xl mb-2">{bossDungeon.icon}</div>
-                <h3 className="text-xl font-bold mb-2">{bossDungeon.name}</h3>
-                <p className="text-sm text-gray-600 mb-3">{bossDungeon.description}</p>
-                <div className="text-xs text-gray-500">
-                  필요 레벨: <span className="font-bold">{bossDungeon.requiredLevel}</span>
+                <div className="text-3xl mb-1.5">{bossDungeon.icon}</div>
+                <h3 className="text-lg font-bold mb-1 text-slate-700">{bossDungeon.name}</h3>
+                <p className="text-xs text-gray-500 mb-2.5 leading-relaxed">{bossDungeon.description}</p>
+                <div className="text-[11px] text-gray-400 font-medium">
+                  필요 레벨: <span className="font-bold text-slate-500">{bossDungeon.requiredLevel}</span>
                 </div>
                 {!canEnter && player.level >= bossDungeon.requiredLevel && cooldownText && (
-                  <div className="absolute top-2 right-2 text-orange-500 text-xs font-bold">
+                  <div className="absolute top-2 right-2 text-orange-600 text-[10px] font-bold bg-orange-50 px-2 py-0.5 rounded-full">
                     쿨타임: {cooldownText}
                   </div>
                 )}
                 {!canEnter && player.level < bossDungeon.requiredLevel && (
-                  <div className="absolute top-2 right-2 text-red-500 text-xs font-bold">
+                  <div className="absolute top-2 right-2 text-red-500 text-[10px] font-bold bg-red-50 px-2 py-0.5 rounded-full">
                     레벨 부족
                   </div>
                 )}
@@ -91,7 +91,7 @@ const BossSelectionScreen = ({
         <div className="flex justify-center">
           <button
             onClick={onExit}
-            className="px-6 py-2 bg-gray-500 text-white rounded hover:bg-gray-600 transition-colors"
+            className="px-8 py-2.5 bg-slate-700 text-sm font-bold tracking-wide text-white rounded-lg hover:bg-slate-800 transition-colors shadow-sm"
           >
             취소
           </button>
@@ -103,4 +103,3 @@ const BossSelectionScreen = ({
 };
 
 export default BossSelectionScreen;
-

@@ -100,8 +100,10 @@ ipcMain.handle('get-save-slot-info', async (event, slot) => {
 
 function createMainWindow() {
   const mainWindow = new BrowserWindow({
-    width: 1200,
-    height: 800,
+    width: 1280,
+    height: 900,
+		minWidth: 1024,  // 사용자가 창 가로를 이 이하로 줄이지 못하게 막음
+    minHeight: 768, // 사용자가 창 세로를 이 이하로 줄이지 못하게 막음
     backgroundColor: '#0f0f0f',
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
